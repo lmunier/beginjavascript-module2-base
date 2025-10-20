@@ -1,0 +1,86 @@
+{
+    "name": "JavaScript Dev Container",
+    "remoteUser": "node", // Pre-installed in image, do not change name
+    "build": {
+      "dockerfile": "Dockerfile",
+      "args": {
+        "USERNAME": "node" // Pre-installed in image, do not change name
+      },
+      "options": [
+        // This option has been recently added, but is not yet available in stable builds, as of 2024-01-29
+        // https://github.com/microsoft/vscode-remote-release/issues/3545
+        "--ssh=default"
+      ]
+    },
+    "workspaceFolder": "/dev/beginjavascript-module2-base",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/dev/beginjavascript-module2-base,type=bind",
+    "customizations": {
+      "vscode": {
+        "extensions": [
+            "dbaeumer.vscode-eslint",
+            "esbenp.prettier-vscode",
+            "formulahendry.auto-rename-tag",
+            "naumovs.color-highlight",
+            "pkief.material-icon-theme",
+            "usernamehw.errorlens",
+            "orta.vscode-twoslash-queries",
+            "visualstudioexptteam.vscodeintellicode",
+            "sburg.vscode-javascript-booster",
+            "meganrogge.template-string-converter"
+        ],
+        "settings": {
+          "terminal.integrated.defaultProfile.linux": "bash",
+          "terminal.integrated.profiles.linux": {
+            "bash": {
+              "path": "/bin/bash"
+            }
+          },
+          "editor.defaultFormatter": "esbenp.prettier-vscode",
+          "editor.formatOnSave": true,
+          "editor.detectIndentation": true,
+          "editor.fontFamily": "'Fira Code', Menlo, Monaco, 'Courier New', monospace",
+          "editor.rulers": [80],
+          "[javascript]": {
+            "editor.defaultFormatter": "esbenp.prettier-vscode",
+            "editor.suggestSelection": "recentlyUsed",
+            "editor.suggest.showKeywords": false
+          },
+          "editor.renderWhitespace": "boundary",
+          "files.exclude": {
+            "USE_GITIGNORE": true
+          },
+          "search.exclude": {
+            "**/node_modules": true,
+            "**/bower_components": true,
+            "**/coverage": true,
+            "**/dist": true,
+            "**/build": true,
+            "**/.build": true,
+            "**/.gh-pages": true
+          },
+          "npm.runSilent": true,
+          "explorer.confirmDragAndDrop": false,
+          "editor.formatOnPaste": false,
+          "editor.cursorSmoothCaretAnimation": "off",
+          "editor.smoothScrolling": true,
+          "explorer.confirmDelete": false,
+          "workbench.iconTheme": "material-icon-theme",
+          "git.autofetch": true,
+          "editor.tabSize": 2,
+          "workbench.editor.limit.enabled": true,
+          "workbench.editor.limit.value": 6,
+          "js/ts.implicitProjectConfig.checkJs": true,
+          "javascript.validate.enable": true
+        }
+      }
+    },
+    "containerEnv": {
+        "DISPLAY": "unix:0"
+    },
+    "runArgs": [
+        "--net=host",
+        "-e", "DISPLAY=${env:DISPLAY}"
+    ],
+    "mounts": [
+    ]
+  }

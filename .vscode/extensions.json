@@ -9,7 +9,6 @@
     "orta.vscode-twoslash-queries",
     "visualstudioexptteam.vscodeintellicode",
     "sburg.vscode-javascript-booster",
-    "meganrogge.template-string-converter",
-    "dracula-theme.theme-dracula"
+    "meganrogge.template-string-converter"
   ]
 }
